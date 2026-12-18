@@ -1,1 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вход в админ-панель</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="admin-body">
+<div class="login-card">
+    <h1>Вход в админ-панель</h1>
+    {% with messages = get_flashed_messages() %}
+      {% for message in messages %}<p class="notice">{{ message }}</p>{% endfor %}
+    {% endwith %}
+    <form method="post">
+        <label>Логин<input name="login" required></label>
+        <label>Пароль<input type="password" name="password" required></label>
+        <button type="submit">Войти</button>
+    </form>
+    <a href="/">Вернуться на сайт</a>
+</div></body></html>
 
