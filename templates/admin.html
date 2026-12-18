@@ -1,1 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админ-панель</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="admin-body">
+<div class="admin-wrap">
+    <div class="admin-top"><h1>Панель администратора</h1><a href="{{ url_for('admin_logout') }}">Выйти</a></div>
+    {% with messages = get_flashed_messages() %}
+      {% for message in messages %}<p class="success">{{ message }}</p>{% endfor %}
+    {% endwith %}
+    <section class="admin-card">
+        <h2>Добавить новость</h2>
+        <form method="post">
+            <input type="hidden" name="action" value="add_news">
+            <label>Заголовок<input name="title" required></label>
+            <label>Текст<textarea name="text" required></textarea></label>
+            <button>Добавить новость</button>
+        </form>
+        <h3>Существующие новости</h3>
+        {% for item in news %}
+        <div class="admin-row"><span>{{ item.title }}</span>
+            <form method="post"><input type="hidden" name="action" value="delete_news"><input type="hidden" name="id" value="{{ item.id }}"><button class="delete">Удалить</button></form>
+        </div>{% endfor %}
+    </section>
+    <section class="admin-card">
+        <h2>Добавить изображение в галерею</h2>
+        <form method="post" enctype="multipart/form-data">
+            <input type="hidden" name="action" value="add_gallery">
+            <label>Название<input name="gallery_title" required></label>
+            <label>Ссылка на изображение (необязательно)<input name="image_url" placeholder="https://..."></label>
+            <label>Или загрузите файл<input type="file" name="image_file" accept="image/*"></label>
+            <button>Добавить в галерею</button>
+        </form>
+        <h3>Изображения</h3>
+        {% for item in gallery %}
+        <div class="admin-row"><span>{{ item.title }}</span>
+            <form method="post"><input type="hidden" name="action" value="delete_gallery"><input type="hidden" name="id" value="{{ item.id }}"><button class="delete">Удалить</button></form>
+        </div>{% endfor %}
+    </section>
+    <section class="admin-card">
+        <h2>Сообщения обратной связи</h2>
+        {% for item in feedback %}
+        <div class="feedback-row"><b>{{ item.name }} ({{ item.email }})</b><p>{{ item.message }}</p><small>{{ item.created_at }}</small>
+            <form method="post"><input type="hidden" name="action" value="delete_feedback"><input type="hidden" name="id" value="{{ item.id }}"><button class="delete">Удалить</button></form>
+        </div>
+        {% else %}<p>Пока сообщений нет.</p>{% endfor %}
+    </section>
+    <a href="/">Открыть публичный сайт</a>
+</div></body></html>
 
